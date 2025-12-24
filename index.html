@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bizen Liquor | Kohlpur Buspark, Nepal</title>
+  <meta name="description" content="Discover Nepal's finest liquors at Bizen Liquor. Shop authentic Nepali and international brands with premium spirits, whisky, vodka, rum, and more. Age 21+ only.">
+  <meta name="keywords" content="liquor shop Nepal, whisky, vodka, rum, beer, wine, Bizen Liquor, Kathmandu">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Bizen Liquor",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Anamnagar, Kathmandu",
+      "addressLocality": "Kathmandu",
+      "addressCountry": "NP"
+    },
+    "telephone": "+977-976-188-8861",
+    "url": "https://www.bizenliquor.com"  // Replace with your actual URL
+  }
+  </script>
+  <link href="style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">  <!-- Add a favicon -->
+</head>
+<body onload="checkAgeVerification()">
+  <!-- Age Verification Modal (Mandatory on Load) -->
+  <div id="ageGate" class="age-gate">
+    <div class="age-gate-content">
+      <h2>Age Verification</h2>
+      <p>You must be 21 years or older to enter this site. Are you 21 or older?</p>
+      <button onclick="verifyAge(true)">Yes, I am 21+</button>
+      <button onclick="verifyAge(false)">No, I am under 21</button>
+      <p class="disclaimer">By entering, you agree to drink responsibly and comply with local laws.</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <a href="index.html" class="logo-text">BIZEN<span> LIQUOR</span></a>
+        </div>
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products">
+          <button onclick="searchProducts()" aria-label="Search">🔍</button>
+        </div>
+        <!-- Cart Icon -->
+        <div class="cart-icon">
+          <a href="#" onclick="showCart(); return false;" aria-label="View Cart">
+            🛒 <span id="cartCount">0</span>
+          </a>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#brands">Products</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" onclick="showForm('login'); return false;" class="btn-outline">Login</a></li>
+            <li><a href="#" onclick="showForm('signup'); return false;" class="btn">Sign Up</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2 class="hero-title">Discover Nepal's Finest Liquors</h2>
+      <p class="hero-sub">Shop authentic Nepali and international brands. Experience luxury, tradition, and taste. Age 21+ only.</p>
+      <a href="#brands"><button class="hero-btn">Shop Now</button></a>
+    </div>
+  </section>
+
+  <main>
+    <section id="brands">
+      <h2>Popular Liquor Brands & Prices</h2>
+      <!-- Category Filters -->
+      <div class="filters">
+        <button onclick="filterCategory('all')">All</button>
+        <button onclick="filterCategory('whisky')">Whisky</button>
+        <button onclick="filterCategory('vodka')">Vodka</button>
+        <button onclick="filterCategory('rum')">Rum</button>
+        <button onclick="filterCategory('beer')">Beer</button>
+        <button onclick="filterCategory('wine')">Wine</button>
+      </div>
+      <ul class="brand-list" id="brandList">
+        <!-- Example Products (Populated by JS or Static) -->
+        <li class="product-item" data-category="whisky">
+          <img src="images/johnnie-walker.jpg" alt="Johnnie Walker Whisky" loading="lazy">
+          <h3>Johnnie Walker Black Label</h3>
+          <p>Price: NPR 5,500</p>
+          <button onclick="viewProduct('johnnie-walker')">View Details</button>
+          <button onclick="addToCart('johnnie-walker')">Add to Cart</button>
+        </li>
+        <li class="product-item" data-category="vodka">
+          <img src="images/absolut-vodka.jpg" alt="Absolut Vodka" loading="lazy">
+          <h3>Absolut Vodka</h3>
+          <p>Price: NPR 3,200</p>
+          <button onclick="viewProduct('absolut-vodka')">View Details</button>
+          <button onclick="addToCart('absolut-vodka')">Add to Cart</button>
+        </li>
+        <!-- Add more products as needed -->
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="expensive-title">Expensive & Rare Collection</h2>
+      <ul class="expensive-list" id="expensiveList">
+        <!-- Similar structure as above -->
+        <li class="product-item">
+          <img src="images/rare-whisky.jpg" alt="Rare Scotch Whisky" loading="lazy">
+          <h3>Macallan 18 Year Old</h3>
+          <p>Price: NPR 25,000</p>
+          <button onclick="viewProduct('macallan')">View Details</button>
+          <button onclick="addToCart('macallan')">Add to Cart</button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section id="blog">
+      <h2>Liquor News & Tips</h2>
+      <div class="blog-posts">
+        <article>
+          <h3>Tasting Tips for Nepali Whiskies</h3>
+          <p>Learn how to appreciate local flavors...</p>
+          <a href="#">Read More</a>
+        </article>
+        <article>
+          <h3>New Arrivals: International Wines</h3>
+          <p>Explore our latest imports...</p>
+          <a href="#">Read More</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p>Or reach us at: <a href="mailto:bizenkhatri987@gmail.com">bizenkhatri987@gmail.com</a> | <a href="https://wa.me/9779761888861" target="_blank">WhatsApp</a></p>
+    </section>
+  </main>
+
+  <section class="map-section">
+    <div class="container">
+      <h2>Location: Anamnagar, Kathmandu (near Namuna Pul)</h2>
+      <iframe
+        title="Anamnagar Kathmandu Map"
+        src="https://www.google.com/maps?q=Anamnagar+Kathmandu+near+Namuna+Pul&output=embed"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- Product Details Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal('productModal')">&times;</button>
+      <h2 id="productTitle">Product Title</h2>
+      <img id="productImage" src="" alt="Product Image">
+      <p id="productDescription">Description...</p>
+      <p id="productPrice">Price: NPR 0</p>
+      <!-- Reviews Section -->
+      <div class="reviews">
+        <h3>Reviews</h3>
+        <div class="rating">★★★★☆ (4.5/5)</div>
+        <p>"Great taste!" - User1</p>
+        <p>"Highly recommend." - User2</p>
+      </div>
+      <button onclick="addToCart('currentProduct')">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal('cartModal')">&times;</button>
+      <h2>Your Cart</h2>
+      <ul id="cartItems"></ul>
+      <p>Total: NPR <span id="cartTotal">0</span></p>
+      <button onclick="showCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal('checkoutModal')">&times;</button>
+      <h2>Checkout</h2>
+      <form id="checkoutForm">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" required>
+        <label for="address">Shipping Address</label>
+        <input type="text" id="address" required>
+        <label for="payment">Payment Method</label>
+        <select id="payment">
+          <option>Cash on Delivery</option>
+          <option>eSewa</option>
+          <option>Bank Transfer</option>
+        </select>
+        <button type="submit">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginForm" class="form-popup">
+    <div class="form-box">
+      <button class="close" onclick="hideForm('login')">&times;</button>
+      <h2>Login to Bizen Liquor</h2>
+      <form id="loginFormEl" autocomplete="on">
+        <label for="lemail">Email</label>
+        <input type="email" id="lemail" required autocomplete="username">
+        <label for="lpassword">Password</label>
+        <input type="password" id="lpassword" required autocomplete="current-password">
+        <div id="loginError" class="error"></div>
+        <button type="submit">Login</button>
+      </form>
+      <p>After login, access your <a href="#" onclick="showDashboard()">Dashboard</a>.</p>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupForm" class="form-popup">
+    <div class="form-box">
+      <button class="close" onclick="hideForm('signup')">&times;</button>
+      <h2>Sign Up to Bizen Liquor</h2>
+      <form id="signupFormEl" autocomplete="on">
+        <label for="semail">Email</label>
+        <input type="email" id="semail" required autocomplete="username">
+        <label for="spassword">Password</label>
+        <input type="password" id="spassword" required autocomplete="new-password">
+        <div id="signupError" class="error"></div>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Dashboard Modal (Post-Login) -->
+  <div id="dashboardModal" class="modal">
+    <div class="modal-content">
+      <button class="close" onclick="closeModal('dashboardModal')">&times;</button>
+      <h2>Your Dashboard</h2>
+      <h3>Order History</h3>
+      <ul id="orderHistory"></ul>
+      <h3>Wishlist</h3>
+      <ul id="wishlist"></ul>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Bizen Liquor</h3>
+          <p>Your premier destination for premium spirits from around the world. Quality, authenticity, and exceptional service. Drink responsibly.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#brands">Products</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#" onclick="filterCategory('whisky')">Whisky</a></li>
+            <li><a href="#" onclick="filterCategory('vodka')">Vodka</a></li>
+            <li><a href="#" onclick="filterCategory('rum')">Rum</a></li>
+            <li><a href="#" onclick="filterCategory('beer')">Beer</a></li>
+            <li><a href="#" onclick="filterCategory('wine')">Wine</a></li>
+            <li><a href="#">Yarchagumba Golden Sapphire</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Delivery Info</h3>
+          <ul class="footer-links">
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Payment Methods</a></li>
+          </ul>
+        </div>
+        <!-- Newsletter Signup -->
+        <div class="footer-column">
+          <h3>Newsletter</h3>
+          <form id="newsletterForm">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 Bizen Liquor. All rights reserved. Enjoy responsibly. Age 21+ only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="bizen.js"></script>
+</body>
+</html>
